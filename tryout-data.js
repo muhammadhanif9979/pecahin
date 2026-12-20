@@ -1,5 +1,5 @@
 /* =========================================================
-   PECAHIN — Bank soal Try Out UTBK SNBT (soal latihan)
+   PECAHIN — Bank soal Uji Pemahaman UTBK SNBT (soal latihan)
    ---------------------------------------------------------
    Soal UTBK asli tidak dipublikasikan resmi. Semua soal di
    bawah ini ditulis tim Pecahin dengan meniru format dan
@@ -18,17 +18,22 @@
 const TO_PASSAGES = {
   pbm1: `<p>(1) Literasi numerasi merupakan kemampuan menggunakan konsep matematika untuk memecahkan masalah sehari-hari. (2) Sayangnya, banyak siswa yang masih menganggap matematika hanya sekedar hafalan rumus. (3) Akibatnya, mereka kesulitan saat menghadapi soal cerita yang membutuhkan penalaran. (4) Guru dapat membantu dengan memberikan soal yang dekat dengan kehidupan siswa, misalnya menghitung diskon belanja. (5) Dengan begitu siswa dapat melihat manfaat matematika secara langsung. (6) Oleh karena itu, pembelajaran matematika sebaiknya tidak berhenti pada latihan prosedur.</p>`,
 
-  lbi1: `<h4>Bank Sampah Kampung Hijau</h4>
-<p>(1) Sejak 2022, warga sebuah kampung di pinggiran kota mengelola bank sampah. Setiap Sabtu pagi, warga membawa sampah anorganik yang sudah dipilah, seperti botol plastik, kardus, dan kaleng. Petugas menimbang sampah tersebut, lalu mencatat nilainya di buku tabungan masing-masing warga.</p>
-<p>(2) Pada tahun pertama, jumlah nasabah hanya 35 keluarga. Banyak warga menganggap memilah sampah merepotkan dan hasilnya tidak seberapa. Pengurus kemudian mengubah strategi: tabungan sampah dapat digunakan untuk membayar iuran kebersihan dan membeli kebutuhan pokok di koperasi kampung. Setahun kemudian, nasabah bertambah menjadi 120 keluarga.</p>
-<p>(3) Meski begitu, bank sampah ini masih menghadapi kendala. Harga jual plastik ke pengepul sering turun, sementara tempat penyimpanan sudah hampir penuh. Pengurus berharap pemerintah kelurahan dapat menyediakan gudang tambahan dan menghubungkan mereka langsung dengan industri daur ulang.</p>
-<p class="src">Teks latihan, ditulis untuk try out Pecahin.</p>`,
+  lip1: `<h4>Pulau Panas di Tengah Kota</h4>
+<p>(1) Pada siang hari, udara di pusat kota sering terasa lebih panas daripada di pinggiran yang masih banyak pepohonan. Gejala ini disebut <i>pulau panas perkotaan</i>. Aspal, beton, dan atap seng menyerap banyak energi matahari, lalu melepaskannya kembali sebagai panas, bahkan setelah matahari terbenam. Sebaliknya, pohon menaungi permukaan tanah dan melepaskan uap air dari daunnya. Penguapan ini menyerap panas dari udara sekitar sehingga udara menjadi lebih sejuk.</p>
+<p>(2) Sekelompok siswa mengukur suhu udara pukul 13.00 di empat lokasi pada hari cerah yang sama. Hasilnya tampak pada tabel berikut.</p>
+<table class="mini"><thead><tr><th>Lokasi</th><th>Tutupan pohon</th><th>Suhu udara</th></tr></thead>
+<tbody><tr><td>P · lapangan parkir beraspal</td><td>5%</td><td>36,1 °C</td></tr>
+<tr><td>Q · permukiman padat</td><td>15%</td><td>34,4 °C</td></tr>
+<tr><td>R · permukiman dengan taman</td><td>40%</td><td>32,0 °C</td></tr>
+<tr><td>S · hutan kota</td><td>80%</td><td>29,7 °C</td></tr></tbody></table>
+<p>(3) Para siswa menyimpulkan bahwa menambah pohon dapat menurunkan suhu kota. Namun, guru mereka mengingatkan bahwa pengukuran satu hari di empat lokasi belum cukup untuk memastikan hubungan sebab-akibat, karena faktor lain seperti kepadatan bangunan dan arus kendaraan juga berbeda di setiap lokasi.</p>
+<p class="src">Teks latihan, ditulis untuk uji pemahaman Pecahin. Data bersifat ilustrasi.</p>`,
 
   lbe1: `<h4>Sleep and Learning</h4>
 <p>(1) Many students believe that staying up late is the best way to prepare for an exam. However, research on memory suggests the opposite. During deep sleep, the brain replays information learned during the day and strengthens the connections between nerve cells. This process, called memory consolidation, helps new knowledge move into long-term memory.</p>
 <p>(2) Imagine two groups of students who learn the same list of word pairs in the evening. One group sleeps for eight hours, while the other stays awake all night. Experiments of this kind usually find that, the next morning, the students who slept remember noticeably more word pairs than those who did not.</p>
 <p>(3) This does not mean that students should study less. Instead, it shows that sleep is part of studying. A regular schedule that combines daily review with enough rest is likely to produce better results than a single night of cramming.</p>
-<p class="src">Practice text written for the Pecahin try out.</p>`,
+<p class="src">Practice text written for Pecahin practice tests.</p>`,
 
   pm1: `<p>Sebuah operator menawarkan paket internet berikut.</p>
 <table class="mini"><thead><tr><th>Paket</th><th>Kuota</th><th>Masa aktif</th><th>Harga</th></tr></thead>
@@ -53,10 +58,10 @@ const TO_SUBTESTS = [
     id: "pu", code: "PU", name: "Penalaran Umum", group: "Tes Potensi Skolastik", min: 5, math: false,
     tips: "Latih silogisme, implikasi (modus ponens/tollens), dan pola bilangan. Tulis premis dalam bentuk singkat sebelum memilih simpulan.",
     items: [
-      { q: "Semua siswa kelas XII mengikuti try out. Sebagian siswa yang mengikuti try out mendapat skor di atas 700. Rani adalah siswa kelas XII.<br><br>Simpulan yang PASTI benar adalah…",
-        o: ["Rani mendapat skor di atas 700.", "Rani mengikuti try out.", "Rani tidak mendapat skor di atas 700.", "Semua peserta try out adalah siswa kelas XII.", "Sebagian siswa kelas XII tidak mengikuti try out."],
+      { q: "Semua siswa kelas XII mengikuti uji pemahaman. Sebagian siswa yang mengikuti uji pemahaman mendapat skor di atas 700. Rani adalah siswa kelas XII.<br><br>Simpulan yang PASTI benar adalah…",
+        o: ["Rani mendapat skor di atas 700.", "Rani mengikuti uji pemahaman.", "Rani tidak mendapat skor di atas 700.", "Semua peserta uji pemahaman adalah siswa kelas XII.", "Sebagian siswa kelas XII tidak mengikuti uji pemahaman."],
         a: 1, w: 1,
-        e: "Dari premis 1 dan 3: semua siswa kelas XII ikut try out dan Rani siswa kelas XII, jadi Rani pasti ikut try out. Premis 2 hanya menyebut <i>sebagian</i> peserta yang skornya di atas 700, sehingga kita tidak bisa memastikan skor Rani (pilihan A dan C belum tentu). Pilihan D dan E tidak didukung premis." },
+        e: "Dari premis 1 dan 3: semua siswa kelas XII ikut uji pemahaman dan Rani siswa kelas XII, jadi Rani pasti ikut uji pemahaman. Premis 2 hanya menyebut <i>sebagian</i> peserta yang skornya di atas 700, sehingga kita tidak bisa memastikan skor Rani (pilihan A dan C belum tentu). Pilihan D dan E tidak didukung premis." },
       { q: "Jika hujan turun deras, jalan di depan sekolah tergenang. Hari ini jalan di depan sekolah tidak tergenang.<br><br>Simpulan yang tepat adalah…",
         o: ["Hari ini tidak hujan.", "Hari ini hujan turun deras.", "Hari ini hujan tidak turun deras.", "Jalan di depan sekolah selalu kering.", "Tidak dapat disimpulkan apa pun."],
         a: 2, w: 2,
@@ -79,7 +84,7 @@ const TO_SUBTESTS = [
     id: "ppu", code: "PPU", name: "Pengetahuan dan Pemahaman Umum", group: "Tes Potensi Skolastik", min: 4, math: false,
     tips: "Perbanyak membaca teks formal dan biasakan mengecek KBBI untuk kata baku, sinonim, dan makna imbuhan.",
     items: [
-      { q: "Nilai try out Rina naik secara <b>signifikan</b> setelah ia rutin berlatih.<br><br>Kata bercetak tebal paling dekat maknanya dengan…",
+      { q: "Nilai uji pemahaman Rina naik secara <b>signifikan</b> setelah ia rutin berlatih.<br><br>Kata bercetak tebal paling dekat maknanya dengan…",
         o: ["sedikit", "berarti", "perlahan", "bertahap", "kebetulan"],
         a: 1, w: 1,
         e: "Menurut KBBI, <i>signifikan</i> berarti penting atau berarti. Dalam kalimat ini maksudnya kenaikan nilainya cukup besar dan bermakna. \"Sedikit\" justru berlawanan, sedangkan \"perlahan\" dan \"bertahap\" menggambarkan cara naik, bukan besarnya." },
@@ -154,29 +159,29 @@ const TO_SUBTESTS = [
     ],
   },
   {
-    id: "lbi", code: "LBI", name: "Literasi dalam Bahasa Indonesia", group: "Tes Literasi", min: 7, math: false,
-    tips: "Latih membaca cepat: cari gagasan utama tiap paragraf, bedakan fakta tersurat dan simpulan, dan perhatikan angka di teks.",
+    id: "lip", code: "LIP", name: "Literasi Ilmu Pengetahuan", group: "Tes Literasi", min: 7, math: false,
+    tips: "Biasakan membaca teks sains populer: pahami istilah dari konteks, baca tabel dan grafik dengan teliti, dan bedakan data, kesimpulan, serta dugaan yang belum terbukti.",
     items: [
-      { p: "lbi1", q: "Gagasan utama paragraf (2) adalah…",
-        o: ["Warga menganggap memilah sampah merepotkan.", "Perubahan strategi pengurus berhasil menambah jumlah nasabah bank sampah.", "Koperasi kampung menjual kebutuhan pokok.", "Iuran kebersihan di kampung sangat mahal.", "Bank sampah berdiri pada tahun 2022."],
-        a: 1, w: 2,
-        e: "Paragraf (2) bergerak dari jumlah nasabah yang sedikit, perubahan strategi, sampai nasabah bertambah menjadi 120 keluarga. Inti yang menaungi semua kalimat itu adalah pilihan B. Pilihan A hanya alasan awal yang menjadi bagian dari cerita." },
-      { p: "lbi1", q: "Berdasarkan teks, penyebab utama bertambahnya nasabah bank sampah adalah…",
-        o: ["harga plastik yang terus naik", "adanya gudang penyimpanan baru", "tabungan sampah dapat dipakai untuk membayar iuran dan membeli kebutuhan pokok", "petugas datang menjemput sampah ke rumah warga", "pemerintah kelurahan memberi hadiah kepada warga"],
-        a: 2, w: 1,
-        e: "Teks menyebut pengurus \"mengubah strategi: tabungan sampah dapat digunakan untuk membayar iuran kebersihan dan membeli kebutuhan pokok\", lalu nasabah bertambah. Pilihan lain tidak disebutkan, atau bertentangan dengan teks (harga plastik justru sering turun)." },
-      { p: "lbi1", q: "Pernyataan yang SESUAI dengan isi teks adalah…",
-        o: ["Bank sampah menerima sampah organik dan anorganik.", "Penimbangan sampah dilakukan setiap hari.", "Jumlah nasabah meningkat lebih dari tiga kali lipat dalam setahun.", "Harga jual plastik ke pengepul selalu naik.", "Bank sampah sudah memiliki gudang tambahan."],
-        a: 2, w: 2,
-        e: "Nasabah naik dari 35 menjadi 120 keluarga. 3 × 35 = 105 < 120, jadi kenaikannya memang lebih dari tiga kali lipat. Pilihan lain bertentangan dengan teks: hanya sampah anorganik, penimbangan setiap Sabtu, harga sering turun, dan gudang baru masih diharapkan." },
-      { p: "lbi1", q: "Makna kata <i>pengepul</i> dalam paragraf (3) adalah…",
-        o: ["petugas kebersihan kelurahan", "orang atau pihak yang mengumpulkan barang dari banyak sumber untuk dijual kembali", "pabrik pembuat plastik", "warga yang menabung di bank sampah", "pengurus koperasi kampung"],
+      { p: "lip1", q: "Menurut paragraf (1), udara di sekitar pepohonan lebih sejuk karena…",
+        o: ["pohon menyerap seluruh energi matahari", "pohon menaungi tanah dan penguapan dari daun menyerap panas dari udara", "pohon menghasilkan angin yang kencang", "tanah di bawah pohon selalu basah karena hujan", "pohon memantulkan panas kembali ke atmosfer pada malam hari"],
         a: 1, w: 1,
-        e: "<i>Pengepul</i> berasal dari kata <i>kepul</i> atau <i>mengepul</i>, artinya mengumpulkan. Dalam konteks ini, pengepul adalah pihak yang membeli dan mengumpulkan barang bekas untuk dijual lagi. Konteks \"harga jual plastik ke pengepul\" juga mendukung makna ini." },
-      { p: "lbi1", q: "Kendala bank sampah yang diuraikan pada paragraf (3) berkaitan dengan…",
-        o: ["harga jual dan kapasitas tempat penyimpanan", "jumlah nasabah yang menurun", "kurangnya petugas penimbang", "warga yang tidak mau memilah sampah", "koperasi kampung yang tutup"],
-        a: 0, w: 1,
-        e: "Paragraf (3) menyebut dua kendala: harga jual plastik sering turun dan tempat penyimpanan hampir penuh. Keduanya terangkum dalam pilihan A." },
+        e: "Paragraf (1) menyebut dua mekanisme: pohon <i>menaungi</i> permukaan tanah dan <i>melepaskan uap air</i>, dan penguapan itu menyerap panas dari udara. Pilihan B merangkum keduanya. Pilihan lain tidak disebutkan di teks." },
+      { p: "lip1", q: "Berdasarkan tabel, selisih suhu antara lokasi dengan tutupan pohon terendah dan tertinggi adalah…",
+        o: ["2,4 °C", "4,1 °C", "5,4 °C", "6,4 °C", "6,8 °C"],
+        a: 3, w: 1,
+        e: "Tutupan terendah adalah P (36,1 °C) dan tertinggi S (29,7 °C). Selisihnya 36,1 − 29,7 = 6,4 °C." },
+      { p: "lip1", q: "Pola yang PALING tepat menggambarkan data pada tabel adalah…",
+        o: ["Makin besar tutupan pohon, makin tinggi suhu udara.", "Suhu udara tidak berkaitan dengan tutupan pohon.", "Makin besar tutupan pohon, makin rendah suhu udara yang terukur.", "Setiap kenaikan tutupan pohon 10% selalu menurunkan suhu tepat 1 °C.", "Suhu di permukiman selalu lebih tinggi daripada di lapangan parkir."],
+        a: 2, w: 2,
+        e: "Urutan P → Q → R → S menunjukkan tutupan pohon naik (5% → 80%) dan suhu turun (36,1 → 29,7 °C). Pilihan D terlalu pasti: dari Q ke R tutupan naik 25% dan suhu turun 2,4 °C, tidak sesuai pola \"tepat 1 °C per 10%\". Pilihan E bertentangan dengan data." },
+      { p: "lip1", q: "Guru meragukan bahwa data tersebut sudah membuktikan sebab-akibat. Rancangan pengamatan lanjutan yang PALING tepat untuk menguji pengaruh pohon adalah…",
+        o: ["Mengukur suhu di lokasi S saja selama satu bulan.", "Mengukur suhu di dua lokasi yang kepadatan bangunan dan arus kendaraannya mirip, tetapi tutupan pohonnya berbeda, selama beberapa hari.", "Menambah lokasi pengukuran di kota lain pada hari yang berbeda-beda.", "Mengukur suhu pada malam hari saja.", "Menanyakan pendapat warga tentang lokasi yang terasa paling panas."],
+        a: 1, w: 3,
+        e: "Untuk menguji satu faktor (pohon), faktor lain yang disebut guru, yaitu kepadatan bangunan dan arus kendaraan, harus dibuat sama (dikontrol). Pengulangan beberapa hari juga mengurangi pengaruh cuaca harian. Pilihan B memenuhi kedua syarat itu. Pilihan C justru menambah faktor pengganggu baru." },
+      { p: "lip1", q: "Pernyataan yang merupakan DUGAAN (belum dibuktikan oleh data di teks) adalah…",
+        o: ["Suhu di lapangan parkir beraspal tercatat 36,1 °C.", "Hutan kota memiliki tutupan pohon 80%.", "Menambah pohon di seluruh kota akan menurunkan suhu kota.", "Pengukuran dilakukan pukul 13.00 pada hari cerah.", "Lokasi R memiliki suhu lebih rendah daripada lokasi Q."],
+        a: 2, w: 2,
+        e: "Pilihan A, B, D, dan E adalah data yang tercatat langsung di teks. Pilihan C adalah kesimpulan siswa yang, menurut paragraf (3), belum bisa dipastikan dari pengukuran satu hari di empat lokasi. Jadi C masih berupa dugaan." },
     ],
   },
   {

@@ -12,6 +12,10 @@ const CONFIG = {
   reopenDate: new Date(2027, 3, 1),   // 1 April 2027 (bulan dihitung dari 0)
   reopenLabel: "April 2027",
 
+  // Tipe kelas yang dibuka. Saat ini hanya Privat 1:1 untuk UTBK.
+  // Ubah ke true jika kelas kecil (maks. 6 siswa) sudah dibuka lagi.
+  kelasKecilBuka: false,
+
   // Target skor try out. Ditampilkan apa adanya ke siswa sebagai
   // "Target rekomendasi Pecahin" (bukan nilai ambang resmi PTN).
   tryoutTarget: 650,
