@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try Out UTBK SNBT Online — Pecahin</title>
+  <meta name="claude:search" content="Halaman try out UTBK SNBT online gratis dari bimbel Pecahin. Siswa mengerjakan soal latihan 7 subtes (PU, PPU, PBM, PK, Literasi Bahasa Indonesia, Literasi Bahasa Inggris, Penalaran Matematika) dengan timer per subtes, lalu mendapat skor perkiraan, analisa per subtes terhadap target Pecahin, dan pembahasan tiap soal. Mirip simulasi CBT atau aplikasi try out bimbel." />
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="tryout.css" />
+</head>
+<body class="to">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12C6.6 11.1 11.1 6.6 12 0Z"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><path d="M9 1h6v2H9V1Zm10 3.6 1.4 1.4-1.6 1.6A9 9 0 1 1 12 4a9 9 0 0 1 5.4 1.8L19 4.6ZM12 6a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm-1 2h2v6h-2V8Z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 2h2v1h12l-2 5 2 5H7v9H5V2Z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12l6.6-6.6Z"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6-6.6-6.6Z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  </svg>
+
+  <header class="nav is-scrolled" id="nav">
+    <div class="wrap nav__in">
+      <a href="index.html" class="logo" aria-label="Pecahin beranda">
+        <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="14" fill="#5B5FE3"/>
+          <circle cx="24" cy="13.5" r="4.5" fill="#FF9F1C"/>
+          <rect x="11" y="21.5" width="26" height="5" rx="2.5" fill="#fff"/>
+          <circle cx="24" cy="34.5" r="4.5" fill="#FF9F1C"/>
+        </svg>
+        <span class="logo__text">Pecah<b>in</b></span>
+      </a>
+      <div class="to-bar" id="toBar" hidden>
+        <span class="to-bar__sub" id="barSub"></span>
+        <span class="to-timer" id="barTimer"><svg aria-hidden="true"><use href="#i-timer"/></svg><b id="timerText">00:00</b></span>
+      </div>
+      <a href="index.html#daftar" class="btn btn--orange to-navcta" id="navCta">Daftar Kelas UTBK</a>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ============ INTRO ============ -->
+    <section class="view" id="viewIntro">
+      <div class="to-hero">
+        <div class="hero__deco" aria-hidden="true">
+          <span class="ring ring--a"></span>
+          <svg class="spark" style="--x:6%;--y:30%;--s:18px;--d:0s"><use href="#i-spark"/></svg>
+          <svg class="spark" style="--x:52%;--y:18%;--s:12px;--d:.8s"><use href="#i-spark"/></svg>
+          <svg class="spark" style="--x:90%;--y:76%;--s:16px;--d:1.4s"><use href="#i-spark"/></svg>
+        </div>
+        <div class="wrap to-hero__in">
+          <p class="hero__kicker">Gratis · format UTBK SNBT</p>
+          <h1>Try Out UTBK Online</h1>
+          <p class="hero__lead">35 soal latihan dari 7 subtes, dengan timer per subtes seperti ujian aslinya. Selesai mengerjakan, kamu langsung dapat skor perkiraan, analisa kemampuan, dan pembahasan setiap soal.</p>
+        </div>
+      </div>
+
+      <div class="wrap to-intro">
+        <div class="to-card to-setup">
+          <h2>Siapkan try out kamu</h2>
+          <div class="field">
+            <label for="toName">Nama <small>(opsional, untuk hasil)</small></label>
+            <div class="ig"><input id="toName" placeholder="contoh: Alya" maxlength="40" /></div>
+          </div>
+          <div class="field">
+            <span class="field__label">Mode</span>
+            <div class="modes" id="modes">
+              <label class="mode"><input type="radio" name="mode" id="modeFull" value="full" checked /><span><b>Try out lengkap</b><small>7 subtes berurutan · 35 soal · <span id="fullMin"></span> menit</small></span></label>
+              <label class="mode"><input type="radio" name="mode" id="modeOne" value="one" /><span><b>Latihan satu subtes</b><small>Pilih subtes yang ingin kamu latih</small></span></label>
+            </div>
+          </div>
+          <div class="field" id="pickWrap" hidden>
+            <label for="toPick">Subtes</label>
+            <div class="ig"><select id="toPick"></select></div>
+          </div>
+          <ul class="rules">
+            <li>Setiap subtes punya waktu sendiri. Saat waktu habis, kamu otomatis pindah ke subtes berikutnya.</li>
+            <li>Kamu bisa bolak-balik soal di dalam satu subtes, tetapi tidak bisa kembali ke subtes sebelumnya.</li>
+            <li>Tidak ada pengurangan nilai untuk jawaban salah, jadi isi semua soal.</li>
+          </ul>
+          <div class="to-actions">
+            <button class="btn btn--primary btn--lg" id="btnStart">Mulai Try Out</button>
+            <button class="btn btn--outline btn--lg" id="btnLast" hidden>Lihat hasil terakhir</button>
+          </div>
+        </div>
+
+        <aside class="to-card to-side">
+          <h3>Subtes</h3>
+          <ol class="sublist" id="introList"></ol>
+          <p class="disclaimer">Soal UTBK asli tidak dipublikasikan resmi. Semua soal di sini adalah <b>soal latihan</b> yang ditulis tim Pecahin mengikuti format dan tipe soal UTBK SNBT 2023–2026. Skor yang ditampilkan adalah <b>perkiraan</b>, bukan skor IRT resmi SNPMB.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ UJIAN ============ -->
+    <section class="view" id="viewExam" hidden>
+      <div class="wrap exam-wrap">
+        <div class="exam-main">
+          <div class="exam-head">
+            <div>
+              <small id="exGroup"></small>
+              <h2 id="exTitle"></h2>
+            </div>
+            <span class="exam-head__n" id="exNum"></span>
+          </div>
+          <div class="exam-body" id="exBody">
+            <details class="passage" id="exPassageWrap" open>
+              <summary>Bacaan / stimulus</summary>
+              <div class="passage__text" id="exPassage"></div>
+            </details>
+            <div class="exam-q" id="exQ"></div>
+            <div class="exam-opts" id="exOpts" role="radiogroup" aria-label="Pilihan jawaban"></div>
+          </div>
+          <div class="exam-nav">
+            <button class="btn btn--outline" id="btnPrev"><svg class="i"><use href="#i-left"/></svg> Sebelumnya</button>
+            <button class="btn btn--flag" id="btnFlag"><svg class="i"><use href="#i-flag"/></svg> <span>Ragu-ragu</span></button>
+            <button class="btn btn--primary" id="btnNext">Berikutnya <svg class="i"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+
+        <aside class="exam-side">
+          <div class="to-card">
+            <h3>Nomor soal</h3>
+            <div class="grid-nums" id="exGrid"></div>
+            <ul class="legend">
+              <li><i class="lg lg--done"></i> Dijawab</li>
+              <li><i class="lg lg--flag"></i> Ragu-ragu</li>
+              <li><i class="lg"></i> Belum</li>
+            </ul>
+            <button class="btn btn--orange btn--block" id="btnEndSub">Selesai subtes ini</button>
+          </div>
+          <div class="to-card steps-sub" id="exSteps"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ HASIL ============ -->
+    <section class="view" id="viewResult" hidden>
+      <div class="res-hero">
+        <div class="hero__deco" aria-hidden="true">
+          <span class="ring ring--a"></span>
+          <svg class="spark" style="--x:4%;--y:40%;--s:18px;--d:0s"><use href="#i-spark"/></svg>
+          <svg class="spark" style="--x:46%;--y:16%;--s:12px;--d:.9s"><use href="#i-spark"/></svg>
+        </div>
+        <div class="wrap res-hero__in">
+          <div>
+            <p class="hero__kicker" id="resWho">Hasil try out</p>
+            <h1 id="resHeadline"></h1>
+            <p class="hero__lead" id="resLead"></p>
+          </div>
+          <div class="score-card">
+            <small>Skor rata-rata (perkiraan)</small>
+            <b id="resAvg">0</b>
+            <div class="score-card__bar"><i id="resAvgBar"></i><em id="resTargetMark"></em></div>
+            <p id="resTargetText"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap res-body">
+        <div class="res-grid">
+          <div class="to-card">
+            <div class="card-head">
+              <h2>Skor per subtes</h2>
+              <span class="target-key"><i></i> Target rekomendasi Pecahin: <b class="tgt"></b></span>
+            </div>
+            <div class="bars" id="resBars"></div>
+            <p class="disclaimer">Skor dihitung dari jawaban benar yang diberi bobot tingkat kesulitan, lalu diubah ke skala 200–1000. Dengan 5 soal per subtes, hasil ini adalah gambaran awal, bukan prediksi pasti skor UTBK. Target <b class="tgt"></b> adalah target rekomendasi Pecahin agar kamu punya ruang aman, bukan nilai ambang resmi PTN.</p>
+          </div>
+
+          <div class="to-card cta-card" id="resCta"></div>
+        </div>
+
+        <div class="to-card">
+          <h2>Analisa kemampuan</h2>
+          <div class="analysis" id="resAnalysis"></div>
+        </div>
+
+        <div class="to-card" id="hasil-pembahasan">
+          <div class="card-head">
+            <h2>Pembahasan</h2>
+            <div class="filters" id="resFilters" role="group" aria-label="Saring pembahasan">
+              <button class="is-active" data-f="all">Semua</button>
+              <button data-f="wrong">Salah</button>
+              <button data-f="empty">Kosong</button>
+              <button data-f="right">Benar</button>
+            </div>
+          </div>
+          <div id="resReview"></div>
+        </div>
+
+        <div class="to-actions to-actions--center">
+          <button class="btn btn--primary btn--lg" id="btnRetry">Ulangi try out</button>
+          <a href="index.html" class="btn btn--outline btn--lg">Kembali ke beranda</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dialog konfirmasi -->
+  <div class="dlg" id="dlg" hidden>
+    <div class="dlg__box" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+      <h3 id="dlgTitle"></h3>
+      <p id="dlgText"></p>
+      <div class="dlg__actions">
+        <button class="btn btn--outline" id="dlgNo">Kembali</button>
+        <button class="btn btn--primary" id="dlgYes">Ya, lanjut</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer footer--slim">
+    <p class="footer__copy wrap">© <span id="year"></span> Pecahin. Soal latihan try out © Pecahin.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="tryout-data.js"></script>
+  <script src="tryout.js"></script>
+</body>
+</html>
