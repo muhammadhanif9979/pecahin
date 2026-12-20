@@ -72,6 +72,11 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rupiah = (n) => "Rp" + n.toLocaleString("id-ID");
+/* Harga per sesi: harga bulanan / jumlah sesi, dibulatkan KE ATAS ke ribuan
+   supaya angka "mulai dari" tidak pernah lebih murah dari harga asli. */
+const SESI_PER_BULAN = 8;
+const perSesi = (bulanan) => Math.ceil(bulanan / SESI_PER_BULAN / 1000) * 1000;
+const ribu = (n) => "Rp" + Math.round(n / 1000) + "rb";
 
 /* =========================================================
    Kontak
@@ -201,8 +206,9 @@ function renderPrices(mode = "p60") {
       ${open ? "" : `<span class="price__tag price__tag--soon">Dibuka ${CONFIG.reopenLabel}</span>`}
       <h3>${p.name}</h3>
       <p class="price__desc">${p.desc}</p>
-      <p class="price__num"><b data-num="${p[mode]}">${rupiah(p[mode])}</b><small>/bulan</small></p>
-      <p class="price__desc">Privat · 8 × <span class="price__dur">${mode === "p90" ? 90 : 60}</span> menit${CONFIG.kelasKecilBuka ? ` · Kelas kecil ${rupiah(p.group)}` : ""}</p>
+      <p class="price__num"><span class="price__from">Mulai dari</span><b data-num="${perSesi(p[mode])}">${ribu(perSesi(p[mode]))}<small>/sesi</small></b>
+        <span class="price__month">Paket <span class="price__total">${rupiah(p[mode])}</span>/bulan · ${SESI_PER_BULAN} sesi × <span class="price__dur">${mode === "p90" ? 90 : 60}</span> menit</span></p>
+      <p class="price__desc">Privat 1:1${CONFIG.kelasKecilBuka ? ` · Kelas kecil ${ribu(perSesi(p.group))}/sesi` : ""}</p>
       <ul>${p.feats.map((f) => `<li>${f}</li>`).join("")}</ul>
       ${open
         ? `<a href="#daftar" class="btn ${hot ? "btn--orange" : "btn--outline"} btn--block" data-program="${p.name}">Pilih paket</a>`
@@ -219,9 +225,11 @@ function initPriceToggle() {
     t.classList.toggle("is-right", b.dataset.mode === "p90");
     const list = priceList();
     $$(".price__num b").forEach((el, i) => {
-      animateNumber(el, Number(el.dataset.num), list[i][b.dataset.mode]);
-      el.dataset.num = list[i][b.dataset.mode];
+      const to = perSesi(list[i][b.dataset.mode]);
+      animateNumber(el, Number(el.dataset.num), to);
+      el.dataset.num = to;
     });
+    $$(".price__total").forEach((el, i) => (el.textContent = rupiah(list[i][b.dataset.mode])));
     const dur = b.dataset.mode === "p90" ? 90 : 60;
     $$(".price__dur").forEach((el) => (el.textContent = dur));
     const radio = $(`input[name="durasi"][value="${dur} menit"]`);
@@ -230,12 +238,12 @@ function initPriceToggle() {
 }
 
 function animateNumber(el, from, to, dur = 600) {
-  if (reduceMotion) { el.textContent = rupiah(to); return; }
+  if (reduceMotion) { el.innerHTML = ribu(to) + "<small>/sesi</small>"; return; }
   const start = performance.now();
   const step = (now) => {
     const k = Math.min(1, (now - start) / dur);
     const ease = 1 - Math.pow(1 - k, 3);
-    el.textContent = rupiah(Math.round((from + (to - from) * ease) / 1000) * 1000);
+    el.innerHTML = ribu(from + (to - from) * ease) + "<small>/sesi</small>";
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -316,8 +324,8 @@ function initBanner() {
 
 function initMinPrice() {
   const open = PRICES.filter(isOpenPrice);
-  const min = Math.min(...open.map((p) => p.p60));
-  $("#minPrice").textContent = "Rp" + Math.round(min / 1000) + "rb";
+  const min = Math.min(...open.map((p) => perSesi(p.p60)));
+  $$("[data-min-price]").forEach((el) => (el.textContent = ribu(min)));
 }
 
 /* Daftar subtes uji pemahaman di halaman utama */
