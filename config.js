@@ -3,8 +3,8 @@
    Ganti nilai di bawah ini dengan data asli bimbelmu.
    ========================================================= */
 const CONFIG = {
-  whatsapp: "6281234567890",      // format internasional tanpa + / spasi (contoh)
-  whatsappDisplay: "0812-3456-7890",
+  whatsapp: "6281383624700",      // format internasional tanpa + / spasi (nomor sementara)
+  whatsappDisplay: "0813-8362-4700",
   instagram: "pecahin.math",      // username tanpa @ (contoh)
 
   // Fokus UTBK: program selain UTBK ditutup sampai tanggal ini.
