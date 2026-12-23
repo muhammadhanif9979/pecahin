@@ -38,8 +38,8 @@ const PROGRAMS = [
     topics: ["Bilangan & aljabar", "Geometri", "Statistika dasar", "Kecukupan data"] },
   { cat: "utbk", title: "Penalaran Matematika", level: "UTBK SNBT", glyph: "PM", img: "utbk-pm",
     topics: ["Soal cerita kontekstual", "Tabel & grafik", "Pemodelan matematika", "Penarikan kesimpulan"] },
-  { cat: "utbk", title: "Try Out PK + PM", level: "UTBK SNBT", glyph: "TO", img: "utbk-to",
-    topics: ["Simulasi CBT berwaktu", "Skor ala IRT", "Pembahasan video", "Analisis kelemahan"] },
+  { cat: "utbk", title: "Uji Pemahaman PK + PM", level: "UTBK SNBT", glyph: "UP", img: "utbk-to",
+    topics: ["Simulasi CBT berwaktu", "Skor perkiraan per subtes", "Pembahasan teks tiap soal", "Analisis kelemahan"] },
 ];
 
 const CATS = {
@@ -52,11 +52,11 @@ const CATS = {
 
 /* ---------- Harga contoh (ganti sesuai harga asli) ---------- */
 const PRICES = [
-  { name: "SD",   desc: "Kelas 1–6",  group: 299000, private: 649000, feats: ["8 sesi / bulan", "Lembar latihan mingguan", "Rapor progres bulanan"] },
-  { name: "SMP",  desc: "Kelas 7–9",  group: 349000, private: 749000, feats: ["8 sesi / bulan", "Bank soal & pembahasan", "Rapor progres bulanan"] },
-  { name: "SMA",  desc: "Kelas 10–12", group: 399000, private: 849000, feats: ["8 sesi / bulan", "Bank soal & pembahasan", "Konsultasi PR"], hot: true },
-  { name: "TKA Matematika", desc: "Kelas 6, 9, 12", group: 449000, private: 899000, feats: ["8 sesi + 2 simulasi CBT", "Bedah kisi-kisi resmi", "Analisis hasil simulasi"] },
-  { name: "UTBK PK + PM", desc: "Kelas 12 & alumni", group: 499000, private: 999000, feats: ["8 sesi + try out bulanan", "Skor simulasi ala IRT", "Strategi waktu per subtes"] },
+  { name: "SD",   desc: "Kelas 1–6",  group: 299000, p60: 459000, p90: 649000, feats: ["8 sesi / bulan", "Lembar latihan mingguan", "Rapor progres bulanan"] },
+  { name: "SMP",  desc: "Kelas 7–9",  group: 349000, p60: 529000, p90: 749000, feats: ["8 sesi / bulan", "Bank soal & pembahasan", "Rapor progres bulanan"] },
+  { name: "SMA",  desc: "Kelas 10–12", group: 399000, p60: 599000, p90: 849000, feats: ["8 sesi / bulan", "Bank soal & pembahasan", "Konsultasi PR"], hot: true },
+  { name: "TKA Matematika", desc: "Kelas 6, 9, 12", group: 449000, p60: 629000, p90: 899000, feats: ["8 sesi + 2 simulasi CBT", "Bedah kisi-kisi resmi", "Analisis hasil simulasi"] },
+  { name: "UTBK PK + PM", desc: "Kelas 12 & alumni", group: 499000, p60: 699000, p90: 999000, feats: ["8 sesi privat 1:1 / bulan", "Bedah konsep dari akar masalah", "Uji pemahaman + pembahasan teks"] },
 ];
 
 
@@ -72,6 +72,11 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rupiah = (n) => "Rp" + n.toLocaleString("id-ID");
+/* Harga per sesi: harga bulanan / jumlah sesi, dibulatkan KE ATAS ke ribuan
+   supaya angka "mulai dari" tidak pernah lebih murah dari harga asli. */
+const SESI_PER_BULAN = 8;
+const perSesi = (bulanan) => Math.ceil(bulanan / SESI_PER_BULAN / 1000) * 1000;
+const ribu = (n) => "Rp" + Math.round(n / 1000) + "rb";
 
 /* =========================================================
    Kontak
@@ -86,6 +91,7 @@ function initContacts() {
   $$(".reopen").forEach((el) => (el.textContent = CONFIG.reopenLabel));
   $$(".only-locked").forEach((el) => (el.hidden = !PROGRAMS_LOCKED));
   $$(".only-open").forEach((el) => (el.hidden = PROGRAMS_LOCKED));
+  $$(".only-group").forEach((el) => (el.hidden = !CONFIG.kelasKecilBuka));
   $$(".exam--tka").forEach((el) => el.classList.toggle("is-locked", PROGRAMS_LOCKED));
 }
 
@@ -190,7 +196,7 @@ function bindProgramLinks(root = document) {
    ========================================================= */
 const priceList = () => [...PRICES].sort((a, b) => isOpenPrice(b) - isOpenPrice(a));
 
-function renderPrices(mode = "group") {
+function renderPrices(mode = "p60") {
   $("#prices").innerHTML = priceList().map((p) => {
     const open = isOpenPrice(p);
     const hot = PROGRAMS_LOCKED ? open : p.hot;
@@ -200,7 +206,9 @@ function renderPrices(mode = "group") {
       ${open ? "" : `<span class="price__tag price__tag--soon">Dibuka ${CONFIG.reopenLabel}</span>`}
       <h3>${p.name}</h3>
       <p class="price__desc">${p.desc}</p>
-      <p class="price__num"><b data-num="${p[mode]}">${rupiah(p[mode])}</b><small>/bulan</small></p>
+      <p class="price__num"><span class="price__from">Mulai dari</span><b data-num="${perSesi(p[mode])}">${ribu(perSesi(p[mode]))}<small>/sesi</small></b>
+        <span class="price__month">Paket <span class="price__total">${rupiah(p[mode])}</span>/bulan · ${SESI_PER_BULAN} sesi × <span class="price__dur">${mode === "p90" ? 90 : 60}</span> menit</span></p>
+      <p class="price__desc">Privat 1:1${CONFIG.kelasKecilBuka ? ` · Kelas kecil ${ribu(perSesi(p.group))}/sesi` : ""}</p>
       <ul>${p.feats.map((f) => `<li>${f}</li>`).join("")}</ul>
       ${open
         ? `<a href="#daftar" class="btn ${hot ? "btn--orange" : "btn--outline"} btn--block" data-program="${p.name}">Pilih paket</a>`
@@ -214,24 +222,28 @@ function initPriceToggle() {
   const t = $("#priceToggle");
   $$("button", t).forEach((b) => b.addEventListener("click", () => {
     $$("button", t).forEach((x) => x.classList.toggle("is-active", x === b));
-    t.classList.toggle("is-right", b.dataset.mode === "private");
+    t.classList.toggle("is-right", b.dataset.mode === "p90");
     const list = priceList();
     $$(".price__num b").forEach((el, i) => {
-      animateNumber(el, Number(el.dataset.num), list[i][b.dataset.mode]);
-      el.dataset.num = list[i][b.dataset.mode];
+      const to = perSesi(list[i][b.dataset.mode]);
+      animateNumber(el, Number(el.dataset.num), to);
+      el.dataset.num = to;
     });
-    const radio = $(`input[name="tipe"][value="${b.dataset.mode === "private" ? "Privat 1:1" : "Kelas Kecil"}"]`);
+    $$(".price__total").forEach((el, i) => (el.textContent = rupiah(list[i][b.dataset.mode])));
+    const dur = b.dataset.mode === "p90" ? 90 : 60;
+    $$(".price__dur").forEach((el) => (el.textContent = dur));
+    const radio = $(`input[name="durasi"][value="${dur} menit"]`);
     if (radio) radio.checked = true;
   }));
 }
 
 function animateNumber(el, from, to, dur = 600) {
-  if (reduceMotion) { el.textContent = rupiah(to); return; }
+  if (reduceMotion) { el.innerHTML = ribu(to) + "<small>/sesi</small>"; return; }
   const start = performance.now();
   const step = (now) => {
     const k = Math.min(1, (now - start) / dur);
     const ease = 1 - Math.pow(1 - k, 3);
-    el.textContent = rupiah(Math.round((from + (to - from) * ease) / 1000) * 1000);
+    el.innerHTML = ribu(from + (to - from) * ease) + "<small>/sesi</small>";
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -312,21 +324,21 @@ function initBanner() {
 
 function initMinPrice() {
   const open = PRICES.filter(isOpenPrice);
-  const min = Math.min(...open.map((p) => p.group));
-  $("#minPrice").textContent = "Rp" + Math.round(min / 1000) + "rb";
+  const min = Math.min(...open.map((p) => perSesi(p.p60)));
+  $$("[data-min-price]").forEach((el) => (el.textContent = ribu(min)));
 }
 
-/* Daftar subtes try out di halaman utama */
+/* Daftar subtes uji pemahaman di halaman utama */
 function initTryoutPreview() {
   const list = $("#subList");
   if (!list || typeof TO_SUBTESTS === "undefined") return;
   list.innerHTML = TO_SUBTESTS.map((t) => `<li><span class="sublist__code${t.math ? " is-math" : ""}">${t.code}</span><span>${t.name}</span><small>${t.items.length} soal · ${t.min} mnt</small></li>`).join("");
 }
 
-/* Ringkasan hasil try out terakhir (jika ada di browser ini) */
+/* Ringkasan hasil uji pemahaman terakhir (jika ada di browser ini) */
 function initLastTryout() {
   let saved = null;
-  try { saved = JSON.parse(localStorage.getItem("pecahin-to-v1") || "null"); } catch (e) { saved = null; }
+  try { saved = JSON.parse(localStorage.getItem("pecahin-to-v2") || "null"); } catch (e) { saved = null; }
   const box = $("#lastTryout");
   if (!box || !saved || !saved.result) return;
   box.hidden = false;
@@ -369,7 +381,7 @@ function initForm() {
 Nama: ${f.get("nama").trim()}
 Jenjang: ${f.get("jenjang")}${f.get("kelas") ? " (kelas " + f.get("kelas").trim() + ")" : ""}
 Program: ${f.get("program")}
-Tipe kelas: ${f.get("tipe")}${f.get("catatan").trim() ? "\nCatatan: " + f.get("catatan").trim() : ""}`;
+Tipe kelas: ${f.get("tipe")}\nDurasi per sesi: ${f.get("durasi")}${f.get("catatan").trim() ? "\nCatatan: " + f.get("catatan").trim() : ""}`;
     const link = $("#waResult");
     link.href = waLink(msg);
     link.hidden = false;

@@ -1,12 +1,12 @@
 /* =========================================================
-   PECAHIN — Try Out UTBK online
+   PECAHIN — Uji Pemahaman UTBK online
    Data soal: tryout-data.js · Konfigurasi: config.js
    ========================================================= */
 {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const KEY = "pecahin-to-v1";
+  const KEY = "pecahin-to-v2";
   const TARGET = CONFIG.tryoutTarget;
   const SUB = Object.fromEntries(TO_SUBTESTS.map((t) => [t.id, t]));
   const L = "ABCDE";
@@ -162,7 +162,7 @@
       const empty = sub.items.filter((_, i) => st.ans[key(sid, i)] === undefined).length;
       const lastSub = st.si === st.list.length - 1;
       const ok = await ask(
-        lastSub ? "Selesaikan try out?" : `Selesaikan subtes ${sub.code}?`,
+        lastSub ? "Selesaikan uji pemahaman?" : `Selesaikan subtes ${sub.code}?`,
         (empty ? `Masih ada ${empty} soal kosong. ` : "") + (lastSub ? "Setelah ini kamu akan melihat hasil dan pembahasan." : "Kamu tidak bisa kembali ke subtes ini setelah pindah."),
         lastSub ? "Ya, lihat hasil" : "Ya, pindah subtes");
       if (!ok || st.v !== "exam") return;
@@ -176,7 +176,7 @@
       window.scrollTo(0, 0);
     } else {
       finish();
-      if (auto) toast("Waktu habis. Ini hasil try out kamu.");
+      if (auto) toast("Waktu habis. Ini hasil uji pemahaman kamu.");
     }
   }
 
@@ -210,7 +210,7 @@
     const total = list.reduce((s, id) => s + r.scores[id].total, 0);
     const gap = TARGET - r.avg;
 
-    $("#resWho").textContent = r.name ? `Hasil try out ${r.name}` : "Hasil try out";
+    $("#resWho").textContent = r.name ? `Hasil uji pemahaman ${r.name}` : "Hasil uji pemahaman";
     $("#resHeadline").textContent = gap <= 0 ? "Skor kamu sudah melewati target Pecahin"
       : gap <= 100 ? "Sedikit lagi menuju target Pecahin" : "Masih ada jarak dari target Pecahin";
     $("#resLead").textContent = `Kamu menjawab benar ${right} dari ${total} soal${list.length === 1 ? ` di subtes ${SUB[list[0]].name}` : " di 7 subtes"}.`;
@@ -250,18 +250,18 @@
     const mathIds = list.filter((id) => SUB[id].math);
     const weakMath = mathIds.filter((id) => r.scores[id].score < TARGET);
     const scoreLine = list.map((id) => `${SUB[id].code} ${r.scores[id].score}`).join(", ");
-    const msg = `Halo Pecahin! Saya baru selesai try out UTBK di website.\nSkor perkiraan: ${scoreLine}. Rata-rata ${r.avg}.\nSaya ingin konsultasi kelas UTBK PK + PM.`;
+    const msg = `Halo Pecahin! Saya baru selesai uji pemahaman UTBK di website.\nSkor perkiraan: ${scoreLine}. Rata-rata ${r.avg}.\nSaya ingin konsultasi kelas UTBK PK + PM.`;
     let cta;
     if (weakMath.length) {
       cta = `<span class="cta-card__tag">Rekomendasi untukmu</span>
         <h3>Skor ${weakMath.map((id) => `${SUB[id].code} (${r.scores[id].score})`).join(" dan ")} masih di bawah target ${TARGET}</h3>
-        <p>PK dan Penalaran Matematika adalah dua subtes matematika di UTBK. Di kelas UTBK Pecahin, kamu belajar konsep dan strategi waktunya bersama tutor, dalam kelas kecil maksimal 6 siswa, ditambah try out bulanan.</p>
+        <p>PK dan Penalaran Matematika adalah dua subtes matematika di UTBK. Di kelas UTBK Pecahin, kamu membedah konsepnya sampai ke akar masalah bersama tutor, secara privat 1:1 (60 atau 90 menit per sesi), ditambah uji pemahaman bulanan.</p>
         <a class="btn btn--wa btn--block" target="_blank" rel="noopener" href="${esc(waLink(msg))}"><svg class="i"><use href="#i-wa"/></svg> Konsultasi via WhatsApp</a>
         <a class="btn btn--outline btn--block" href="index.html#daftar">Daftar kelas percobaan gratis</a>`;
     } else if (mathIds.length) {
       cta = `<span class="cta-card__tag">Mantap</span>
         <h3>Skor matematikamu sudah di atas target</h3>
-        <p>Pertahankan dengan try out rutin. Kelas UTBK Pecahin juga punya try out bulanan dan latihan soal tingkat sulit untuk mengejar skor yang lebih tinggi.</p>
+        <p>Pertahankan dengan uji pemahaman rutin. Kelas UTBK Pecahin juga punya uji pemahaman bulanan dan latihan soal tingkat sulit untuk mengejar skor yang lebih tinggi.</p>
         <a class="btn btn--wa btn--block" target="_blank" rel="noopener" href="${esc(waLink(msg))}"><svg class="i"><use href="#i-wa"/></svg> Tanya kelas UTBK</a>`;
     } else {
       cta = `<span class="cta-card__tag">Langkah berikutnya</span>

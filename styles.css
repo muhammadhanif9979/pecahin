@@ -407,7 +407,10 @@ p { margin: 0 0 1em; }
 .price__num { padding-bottom: 14px; border-bottom: 1px dashed var(--line); margin-bottom: 14px; }
 .price__num b { font-family: var(--head); font-weight: 800; font-size: 1.5rem; color: var(--purple); display: block; line-height: 1.15; white-space: nowrap; }
 .price--hot .price__num b { color: var(--orange-600); }
-.price__num small { color: var(--ink-2); }
+.price__num small { color: var(--ink-2); font-size: .9rem; font-weight: 600; margin-left: 2px; }
+.price__from { display: block; font-family: var(--head); font-weight: 600; font-size: .8rem; color: var(--ink-2); margin-bottom: 2px; }
+.price__month { display: block; margin-top: 6px; font-size: .8rem; color: var(--ink-2); line-height: 1.35; }
+.hl-price { color: var(--orange-600); }
 .price ul { list-style: none; padding: 0; margin: 0 0 20px; font-size: .88rem; flex: 1; color: var(--ink-2); }
 .price li { padding-left: 22px; position: relative; margin-bottom: 7px; }
 .price li::before {
